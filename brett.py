@@ -2,7 +2,7 @@ import pygame
 import sys
 
 class Brett:
-    def __init__(self, bredde, høyde, caption="Pong"):
+    def __init__(self, screen, bredde, høyde, caption="Pong Game"):
         self.BREDDE = bredde
         self.HØYDE = høyde
         self.RADER = 25 
@@ -24,9 +24,7 @@ class Brett:
             (255, 255, 255)
         ]
 
-        pygame.init()
-
-        self.skjerm = pygame.display.set_mode((self.BREDDE, self.HØYDE))
+        self.skjerm = screen
         pygame.display.set_caption(caption)
 
     def fill_screen(self, color):

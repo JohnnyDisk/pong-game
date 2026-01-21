@@ -4,7 +4,7 @@ class Player:
     def __init__(self, x, y, width, height, color, screen, board_height, up_key, down_key):
         self.rect = pygame.Rect(x, y, width, height)
         self.color = color
-        self.speed = 4
+        self.speed = 5
         self.screen = screen
         self.board_height = board_height
         self.moving_up = False
