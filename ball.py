@@ -10,8 +10,7 @@ class Ball:
         self.y = self.original_y = y
         self.width = self.BALL_SIZE
         self.height = self.BALL_SIZE
-        self.reset(game_board_height, None) # Call reset to set initial velocity, assuming no specific receiving player for initial spawn
-
+        self.reset(game_board_height, None) 
     def draw(self, win):
         pygame.draw.rect(win, (255, 255, 255), (int(self.x), int(self.y), self.width, self.height))
 
@@ -27,34 +26,29 @@ class Ball:
 
     def bounce_x(self, player_y_vel_current):
         self.x_vel *= -1
-        # Add a component of the player's y_vel to the ball's y_vel
-        self.y_vel += player_y_vel_current * 0.5 # Adjust multiplier as needed
         
-        # Cap the y_vel to prevent it from becoming too extreme
-        max_y_vel = self.BALL_SPEED * 1.5 # Example max, adjust as needed
+        self.y_vel += player_y_vel_current * 0.5 
+        
+        
+        max_y_vel = self.BALL_SPEED * 1.5 
         if abs(self.y_vel) > max_y_vel:
             self.y_vel = max_y_vel if self.y_vel > 0 else -max_y_vel
 
-        # Ensure some vertical movement if no paddle Y-vel and ball Y-vel is zero (or very close)
-        if player_y_vel_current == 0 and abs(self.y_vel) < 1: # Added abs(self.y_vel) < 1 for robustness
+        if player_y_vel_current == 0 and abs(self.y_vel) < 1:
             self.y_vel = random.choice([-self.BALL_SPEED, self.BALL_SPEED])
         
     def reset_velocity(self, game_board_height, receiving_player_centery=None):
-        # For initial spawn or after a score, randomly choose initial x_vel direction
         self.x_vel = random.choice([-self.BALL_SPEED, self.BALL_SPEED])
 
-        if receiving_player_centery is None: # For initial spawn, make y_vel less extreme
-            # Generate a random y_vel that is a fraction of BALL_SPEED to start less aggressively
-            # Example: between -BALL_SPEED/2 and BALL_SPEED/2, avoiding 0 to ensure movement
+        if receiving_player_centery is None:
             self.y_vel = random.uniform(-self.BALL_SPEED * 0.5, self.BALL_SPEED * 0.5)
             if abs(self.y_vel) < 1: # Ensure minimum vertical movement
                 self.y_vel = self.BALL_SPEED * 0.25 if random.choice([True, False]) else -self.BALL_SPEED * 0.25
         else:
-            # After a score, aim y_vel towards the receiving player's half
-            if receiving_player_centery < game_board_height // 2: # Receiving player is in top half
-                self.y_vel = -self.BALL_SPEED # Move upwards (towards receiving player's half)
-            else: # Receiving player is in bottom half
-                self.y_vel = self.BALL_SPEED # Move downwards (towards receiving player's half)
+            if receiving_player_centery < game_board_height // 2:
+                self.y_vel = -self.BALL_SPEED
+            else:
+                self.y_vel = self.BALL_SPEED
 
     def reset(self, game_board_height, receiving_player_centery=None): # Make receiving_player_centery optional
         self.x = self.original_x
