@@ -33,9 +33,10 @@ def run_game():
     player2_score = 0
     bounce_count = 0
 
-    ball = Ball(game_board.BREDDE // 2, game_board.HØYDE // 2, game_board.HØYDE)
+    balls = [Ball(game_board.BREDDE // 2, game_board.HØYDE // 2, game_board.HØYDE)]
+    second_ball_activated = False
 
-    def draw(win, paddles, ball_obj, score_p1, score_p2, bounce_count):
+    def draw(win, paddles, balls_list, score_p1, score_p2, bounce_count):
         win.fill(game_board.SVART)
 
         draw_scores(win, game_board.BREDDE, game_board.HVIT, score_p1, score_p2)
@@ -47,7 +48,8 @@ def run_game():
         for paddle in paddles:
             paddle.draw()
         
-        ball_obj.draw(win)
+        for current_ball in balls_list:
+            current_ball.draw(win)
 
         draw_middle_line(win, game_board)
 
@@ -74,8 +76,16 @@ def run_game():
         player1.move()
         player2.move()
         
-        player1_score, player2_score, bounce_count = ball.update(game_board, player1, player2, player1_score, player2_score, bounce_count)
-        draw(game_board.skjerm, [player1, player2], ball, player1_score, player2_score, bounce_count)
+        for current_ball in balls:
+            player1_score, player2_score, bounce_count = current_ball.update(game_board, player1, player2, player1_score, player2_score, bounce_count)
+
+        draw(game_board.skjerm, [player1, player2], balls, player1_score, player2_score, bounce_count)
+
+        if (player1_score == 2 or player2_score == 2) and not second_ball_activated:
+            balls.append(Ball(game_board.BREDDE // 2, game_board.HØYDE // 2, game_board.HØYDE))
+            second_ball_activated = True
+            
+            
 
 # Main program loop
 if __name__ == '__main__':

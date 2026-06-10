@@ -27,6 +27,7 @@ class Ball:
     def bounce_x(self, player_y_vel_current):
         self.x_vel *= -1
         
+        
         self.y_vel += player_y_vel_current * 0.5 
         
         
